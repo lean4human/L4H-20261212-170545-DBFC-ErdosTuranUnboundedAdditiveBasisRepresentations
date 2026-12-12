@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-170545-DBFC-ErdosTuranUnboundedAdditiveBasisRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a set $A$ of positive integers, let $r_A(n)=\\#\\{(a,b)\\in A\\times A\\mid a+b=n\\}$ be the number of ordered representations of $n$ as a sum of two elements of $A$. Equal summands are allowed.\n\nIf every sufficiently large integer is a sum of two elements of $A$, then $\\limsup_{n\\to\\infty}r_A(n)=+\\infty$. Equivalently, for every pair of natural numbers $M$ and $L$, some $n\\ge L$ satisfies $r_A(n)>M$.",
+          "title": "The Erdős–Turán conjecture on unbounded representation counts for asymptotic additive bases of order two",
+          "value": "The formal statement makes the asymptotic coverage hypothesis and the unboundedness conclusion explicit. It gives a precise target for either proving that every such basis has arbitrarily large representation counts or constructing a basis with uniformly bounded counts."
+        },
+        "zh": {
+          "statement": "设 $A$ 为正整数集合，记 $r_A(n)=\\#\\{(a,b)\\in A\\times A\\mid a+b=n\\}$，即把 $n$ 写成 $A$ 中两个元素之和的有序表示次数。两个加数可以相等。\n\n若每个充分大的整数都能表示为 $A$ 中两个元素之和，则 $\\limsup_{n\\to\\infty}r_A(n)=+\\infty$。等价地，对任意自然数 $M$ 和 $L$，都存在 $n\\ge L$ 使得 $r_A(n)>M$。",
+          "title": "二阶渐近加法基表示次数无界的 Erdős–Turán 猜想",
+          "value": "形式化将充分大整数的覆盖条件与表示次数无界的结论写成明确的量词，为证明每个此类加法基的表示次数无界，或构造表示次数有统一上界的反例，提供可核验的目标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Pál Turán"
+        ],
+        "locator": "Erdős and Turán, Journal of the London Mathematical Society 16 (1941), § III, conjecture (2), printed p. 215. Representation counts are defined on p. 214 immediately before equation (4).",
+        "path": "README.md",
+        "prior_credit": "Erdős and Turán posed the conjecture in 1941. Erdős’s 1980 survey records examples with logarithmic-order counts and asks about a logarithmic lower bound along a subsequence of each basis. Borwein, Choi and Chu ruled out a uniform bound of seven in their all-positive-coefficients setting. Thomas F. Bloom’s Erdős Problems indexes the conjecture as Problem 28, and the Formal Conjectures Authors supplied the upstream Lean statement.\n\n埃尔德什与图兰于 1941 年提出该猜想。埃尔德什在 1980 年的综述中记录了表示次数为对数阶的构造，并提出对每个基沿一个子序列给出对数下界的问题。博温、崔和朱证明，当幂级数平方的全部系数为正时，七无法作为表示次数的统一上界。托马斯·F. 布卢姆的 Erdős Problems 将本猜想编为第 28 题，Formal Conjectures 作者团队提供了上游 Lean 题面。",
+        "revision": "9f324b084fc8f077861dca6da3de3235a9f6f899",
+        "sha256": "146c7b318049e6b2d1289a6faf004709caee89ef02816f2fa0d92112b3e41236"
+      },
+      "state": "preparing",
+      "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
+    }
+  }
 }
