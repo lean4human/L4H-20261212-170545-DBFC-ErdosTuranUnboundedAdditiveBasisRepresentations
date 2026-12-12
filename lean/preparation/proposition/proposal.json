@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a set $A$ of positive integers,",
+      "id": "positive-integers",
+      "lean_fragment": "∀ A : Set ℕ,\n  (∀ a ∈ A, 0 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a natural number $N$ such that every integer $n\\ge N$ has a representation $n=a+b$ with $a,b\\in A$.",
+      "id": "asymptotic-basis",
+      "lean_fragment": "(∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ a b : ℕ, a ∈ A ∧ b ∈ A ∧ a + b = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $r_A(n)=\\#\\{(a,b)\\in A\\times A\\mid a+b=n\\}$ be the number of ordered representations of $n$ as a sum of two elements of $A$. Equal summands are allowed.",
+      "id": "ordered-representations",
+      "lean_fragment": "Set.ncard {p : ℕ × ℕ | p.1 ∈ A ∧ p.2 ∈ A ∧ p.1 + p.2 = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If every sufficiently large integer is a sum of two elements of $A$, then $\\limsup_{n\\to\\infty}r_A(n)=+\\infty$. Equivalently, for every pair of natural numbers $M$ and $L$, some $n\\ge L$ satisfies $r_A(n)>M$.",
+      "id": "unbounded-on-every-tail",
+      "lean_fragment": "∀ M L : ℕ, ∃ n : ℕ, L ≤ n ∧\n    M < Set.ncard {p : ℕ × ℕ | p.1 ∈ A ∧ p.2 ∈ A ∧ p.1 + p.2 = n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c207d99589a8e0250b346d0f836d37ccc9dafbf8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses eventual coverage with one threshold and unbounded ordered representation counts with an arbitrarily large bound and a tail threshold. A disproof would give an asymptotic basis with a uniform bound on those counts.",
+      "credit": "Paul Erdős and Pál Turán posed the conjecture in 1941. Thomas F. Bloom indexed it as Erdős Problem 28, and the Formal Conjectures Authors provided the upstream Lean statement. Borwein, Choi and Chu established the bound-seven result under their all-positive-coefficient hypothesis.",
+      "motivation": "An asymptotic additive basis of order two covers all sufficiently large integers with sums of two of its elements. Erdős and Turán asked whether such coverage forces arbitrarily many representations of some integers.",
+      "statement": "For a set $A$ of positive integers, let $r_A(n)=\\#\\{(a,b)\\in A\\times A\\mid a+b=n\\}$ be the number of ordered representations of $n$ as a sum of two elements of $A$. Equal summands are allowed.\n\nIf every sufficiently large integer is a sum of two elements of $A$, then $\\limsup_{n\\to\\infty}r_A(n)=+\\infty$. Equivalently, for every pair of natural numbers $M$ and $L$, some $n\\ge L$ satisfies $r_A(n)>M$.",
+      "title": "The Erdős–Turán conjecture on unbounded representation counts for asymptotic additive bases of order two"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用一个阈值表达最终覆盖，并用任意计数上界和任意起点表达有序表示次数无界。否证将给出一个表示次数具有统一上界的渐近加法基。",
+      "credit": "保罗·埃尔德什与帕尔·图兰于 1941 年提出此猜想。托马斯·F. 布卢姆将其编为 Erdős 第 28 题，Formal Conjectures 作者团队给出上游 Lean 陈述。博温、崔和朱在幂级数平方全部系数为正的条件下排除了统一上界七。",
+      "motivation": "二阶渐近加法基能用两个元素之和覆盖每个充分大的整数。埃尔德什与图兰问，这一覆盖条件是否迫使某些整数具有任意多种表示。",
+      "statement": "设 $A$ 为正整数集合，记 $r_A(n)=\\#\\{(a,b)\\in A\\times A\\mid a+b=n\\}$，即把 $n$ 写成 $A$ 中两个元素之和的有序表示次数。两个加数可以相等。\n\n若每个充分大的整数都能表示为 $A$ 中两个元素之和，则 $\\limsup_{n\\to\\infty}r_A(n)=+\\infty$。等价地，对任意自然数 $M$ 和 $L$，都存在 $n\\ge L$ 使得 $r_A(n)>M$。",
+      "title": "二阶渐近加法基表示次数无界的 Erdős–Turán 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-170545-DBFC-ErdosTuranUnboundedAdditiveBasisRepresentations",
+  "review_scope": {
+    "boundary_cases": "空集及任何有限 A 都无法满足最终覆盖。a=b 在偶数 n 时按一对计入。固定 n 的两个坐标都在 0 至 n 内，因而 Set.ncard 取有限集合的实际计数。尾部条件也允许 M=0、L=0。",
+    "correspondence": {
+      "conclusion": "对每个计数界 M 和每个起点 L，存在 n≥L 使 r_A(n)>M。每个固定 n 的计数有限，故该式等价于上极限为正无穷，也等价于计数在全域无统一自然数上界。",
+      "correspondence": "正整数模型与上游允许 0 的自然数模型对这个全称命题等价。若 A⊆ℕ 有 0 或任意自然数元素，平移为 A+1 后，在 n+2 处逐对对应原先 n 处的表示，且最终覆盖、无界性和有界反例均随平移保留。英文与简体中文的定义、覆盖与结论在数学上对应。",
+      "definitions": "A 为正整数集合，r_A(n) 是满足 a+b=n 的 A 中有序对数。两个加数可相同。固定上游 sumRep_def 用 antidiagonal n 过滤两个坐标的成员关系，所得计数与冻结 Lean 的 Set.ncard 一致。",
+      "hypotheses": "对每个正整数集合 A，存在一个自然数 N，使每个 n≥N 均有 a,b∈A 且 a+b=n。原论文的 n>n₀ 通过阈值加一等价，上游的和集补集有限也等价于该条件。",
+      "reviewer": "site-review-uRvuUoYkCqMFv4e4rbQETnY9TU9h08WBKcpeHiR51I8",
+      "scope": "本题取第 28 题正文对应的 1941 年猜想（2）。同页乘积类比、同节猜想（1）、1980 年对数增长提问、题页密度变体以及第 40 和 1145 题各有独立陈述。",
+      "source_statement": "Erdős、Turán 1941 年论文第 III 节印刷页 215 猜想（2）要求，若 f(n) 从某处起恒正，则 f(n) 的上极限为无穷。第 214 页式（4）左边平方的系数给出 f(n)。指定 Erdős 第 28 题正文用卷积重述同一命题。"
+    },
+    "dependencies": "冻结 Lean 只导入 Mathlib，直接使用自然数、有序对和 Set.ncard。该源码与上游声明的语义对照依据固定上游 sumRep_def 及有限纤维。冻结源码阶段属静态对照，目标准入与编译结论待题仓 CI。",
+    "domains": "A : Set ℕ 且每个元素严格为正。N、n、M、L、a、b 均取自然数。对正整数 A，只需考察非负 n，因为负 n 不可能满足最终覆盖阈值。",
+    "nonvacuity": "取 A 为全部正整数，N=2，此时 n≥2 可用 1+(n−1)。该例的 r_A(n)=n−1。冻结命题的否定提供一个有最终覆盖且计数有统一上界的集合，因为一个有界尾部加有限个初值仍有统一上界。",
+    "preparer": "site-publication-c207d99589a8e0250b346d0f836d37ccc9dafbf8",
+    "reviewer": "site-review-uRvuUoYkCqMFv4e4rbQETnY9TU9h08WBKcpeHiR51I8",
+    "source_sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b",
+    "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Pál Turán"
+    ],
+    "locator": "Erdős and Turán, Journal of the London Mathematical Society 16 (1941), § III, conjecture (2), printed p. 215. Representation counts are defined on p. 214 immediately before equation (4).",
+    "path": "README.md",
+    "prior_credit": "Erdős and Turán posed the conjecture in 1941. Erdős’s 1980 survey records examples with logarithmic-order counts and asks about a logarithmic lower bound along a subsequence of each basis. Borwein, Choi and Chu ruled out a uniform bound of seven in their all-positive-coefficients setting. Thomas F. Bloom’s Erdős Problems indexes the conjecture as Problem 28, and the Formal Conjectures Authors supplied the upstream Lean statement.\n\n埃尔德什与图兰于 1941 年提出该猜想。埃尔德什在 1980 年的综述中记录了表示次数为对数阶的构造，并提出对每个基沿一个子序列给出对数下界的问题。博温、崔和朱证明，当幂级数平方的全部系数为正时，七无法作为表示次数的统一上界。托马斯·F. 布卢姆的 Erdős Problems 将本猜想编为第 28 题，Formal Conjectures 作者团队提供了上游 Lean 题面。",
+    "revision": "c207d99589a8e0250b346d0f836d37ccc9dafbf8",
+    "sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b"
+  },
+  "source_digest": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b",
+  "sources": {
+    "README.md": {
+      "sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ A : Set ℕ,\n  (∀ a ∈ A, 0 < a) →\n  (∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ a b : ℕ, a ∈ A ∧ b ∈ A ∧ a + b = n) →\n  ∀ M L : ℕ, ∃ n : ℕ, L ≤ n ∧\n    M < Set.ncard {p : ℕ × ℕ | p.1 ∈ A ∧ p.2 ∈ A ∧ p.1 + p.2 = n}\n)\n",
+    "state": "preparing",
+    "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
+  },
+  "target_id": "proposition"
+}

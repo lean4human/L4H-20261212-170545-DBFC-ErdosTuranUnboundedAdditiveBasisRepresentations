@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 被排除。对允许 0 的上游模型作整体加一平移即可保持命题的真假。",
+      "clause": "positive-integers",
+      "conclusion": "正性与最终覆盖一起作为结论的前提。",
+      "definitions": "Lean 将正整数集合写成 Set ℕ 加逐元素的严格正性。",
+      "dependencies": "此条仅用自然数和集合成员关系。",
+      "hypotheses": "正性是第 III 节任意正整数序列的集合表述。",
+      "nonvacuity": "所有正整数组成的集合满足正性和最终覆盖。",
+      "quantifiers": "外层量词覆盖每个 A，成员正性对每个 a∈A 成立。",
+      "scope_and_credit": "1941 年 Erdős 与 Turán 第 III 节。第 28 题正文的 ℕ 约定由平移衔接。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 可取 0，但正整数集合若满足假设，覆盖可从实际可达阈值开始，例如 N=2。",
+      "clause": "asymptotic-basis",
+      "conclusion": "此假设把所有后续无界性结论限制在二阶渐近加法基上。",
+      "definitions": "a∈A 且 b∈A 且 a+b=n 等价于 n∈A+A。",
+      "dependencies": "上游和集补集有限当且仅当其有自然数上界，等价于存在覆盖尾部。",
+      "hypotheses": "明确表达最终覆盖，允许有限个缺口。与原文 f(n)>0 for n>n₀ 通过调整阈值等价。",
+      "nonvacuity": "全部正整数给出 a=1、b=n−1。",
+      "quantifiers": "先存在单一 N，再对每个 n≥N 各自存在 a 和 b。",
+      "scope_and_credit": "对应 1941 年猜想（2）及第 28 题正文。题页的密度变体只假设计数函数增长。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a≠b 时两种顺序各计一次，a=b 时该对计一次。坐标均不超过 n，纤维有限。",
+      "clause": "ordered-representations",
+      "conclusion": "Lean 的 Set.ncard 计数即双语 r_A(n)。",
+      "definitions": "上游 sumRep_def 为 antidiagonal n 过滤后计数。原论文式（4）平方展开同样逐有序对计数。",
+      "dependencies": "冻结版使用 Mathlib Set.ncard。对照依据是固定 FormalConjecturesForMathlib 中 sumRep_def。",
+      "hypotheses": "每个有序对的两项都在 A 且它们的和恰是 n。",
+      "nonvacuity": "例如 A 为全部正整数，r_A(4)=3，三对为 (1,3)、(2,2)、(3,1)。",
+      "quantifiers": "每个 n 单独计数，两个坐标均独立取自 A。",
+      "scope_and_credit": "原计数见 1941 年印刷页 214 式（4）。Formal Conjectures Authors 给出固定上游的 Lean 表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 r_A(n) 在无穷多个位置仍很小。一个有界尾部结合有限初段给出全域统一上界。",
+      "clause": "unbounded-on-every-tail",
+      "conclusion": "严格大于 M 表达无界。即使先只知道全域无界，提高 M 以超过 L 以前全部有限个计数，也能选到尾部中的见证 n。",
+      "definitions": "有限自然数计数嵌入 ℕ∞ 后，每个尾部都超过任意有限界，当且仅当上极限为 ⊤。",
+      "dependencies": "上游使用 Filter.atTop 的 limsup 和 ℕ∞ 顶元，冻结版用显式量词表达同一结论。",
+      "hypotheses": "结论沿用 A 的正性及最终覆盖，L 与覆盖阈值 N 各自独立。",
+      "nonvacuity": "所有正整数的例子可取 n=max(L,M+2)，使 r_A(n)≥M+1。",
+      "quantifiers": "对任意 M,L 存在 n，且 n≥L 与 r_A(n)>M 在同一个 n 上成立。",
+      "scope_and_credit": "结论是第 28 题正文的无界性。原作者为 Paul Erdős、Pál Turán，1980 年的对数下界提问和 OSF 的证明主张另有定位。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7c243628f3849481a6064e316e1ca7590b233f3e96a3f7cad13050ff890ff20",
+  "repository": "lean4human/L4H-20261212-170545-DBFC-ErdosTuranUnboundedAdditiveBasisRepresentations",
+  "reviewer_operation": "site-review-uRvuUoYkCqMFv4e4rbQETnY9TU9h08WBKcpeHiR51I8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核对了 Rényi 档案扫描的 1941 年论文印刷页 212、214、215，尤其第 III 节猜想（2）的上划线 lim 和式（4）的平方系数，并核对了指定题页正文。最终覆盖、有限有序对计数和趋于无穷的上极限均出现在对应冻结陈述与 Lean 中。第 III 节关于最终常数不可能的定理只排除最终常数，猜想（1）另问累计表示数，乘积类比另有对象。1980 年印刷页 98 式（3）给出对数阶构造并重述无界猜想，随后分别提出无穷多项有对数下界和式（4）的比值极限为 1。题页另列必要量级附近的密度假设和链接第 40、1145 题。管理详情 revision 3 的 original-conjecture 和 open-as-of 引文与核读一致。DOI 注册摘要支持 Borwein、Choi、Chu 排除界七的限定结果。Konstantinos Smpokos 的 OSF 预印本定理 4.2 主张同一无界结论，固定社区索引保留 open，上游 Lean 主定理含 sorry。该组证据支持按开放猜想登记和当前两种引文角色。",
+  "source_digest": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b",
+  "target_id": "proposition"
+}
