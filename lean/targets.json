@@ -32,8 +32,8 @@
         "locator": "Erdős and Turán, Journal of the London Mathematical Society 16 (1941), § III, conjecture (2), printed p. 215. Representation counts are defined on p. 214 immediately before equation (4).",
         "path": "README.md",
         "prior_credit": "Erdős and Turán posed the conjecture in 1941. Erdős’s 1980 survey records examples with logarithmic-order counts and asks about a logarithmic lower bound along a subsequence of each basis. Borwein, Choi and Chu ruled out a uniform bound of seven in their all-positive-coefficients setting. Thomas F. Bloom’s Erdős Problems indexes the conjecture as Problem 28, and the Formal Conjectures Authors supplied the upstream Lean statement.\n\n埃尔德什与图兰于 1941 年提出该猜想。埃尔德什在 1980 年的综述中记录了表示次数为对数阶的构造，并提出对每个基沿一个子序列给出对数下界的问题。博温、崔和朱证明，当幂级数平方的全部系数为正时，七无法作为表示次数的统一上界。托马斯·F. 布卢姆的 Erdős Problems 将本猜想编为第 28 题，Formal Conjectures 作者团队提供了上游 Lean 题面。",
-        "revision": "9f324b084fc8f077861dca6da3de3235a9f6f899",
-        "sha256": "146c7b318049e6b2d1289a6faf004709caee89ef02816f2fa0d92112b3e41236"
+        "revision": "c207d99589a8e0250b346d0f836d37ccc9dafbf8",
+        "sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b"
       },
       "state": "preparing",
       "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
