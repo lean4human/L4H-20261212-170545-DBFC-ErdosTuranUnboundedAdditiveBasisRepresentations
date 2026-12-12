@@ -24,6 +24,30 @@
           "value": "形式化将充分大整数的覆盖条件与表示次数无界的结论写成明确的量词，为证明每个此类加法基的表示次数无界，或构造表示次数有统一上界的反例，提供可核验的目标。"
         }
       },
+      "review": {
+        "boundary_cases": "空集及任何有限 A 都无法满足最终覆盖。a=b 在偶数 n 时按一对计入。固定 n 的两个坐标都在 0 至 n 内，因而 Set.ncard 取有限集合的实际计数。尾部条件也允许 M=0、L=0。",
+        "correspondence": {
+          "conclusion": "对每个计数界 M 和每个起点 L，存在 n≥L 使 r_A(n)>M。每个固定 n 的计数有限，故该式等价于上极限为正无穷，也等价于计数在全域无统一自然数上界。",
+          "correspondence": "正整数模型与上游允许 0 的自然数模型对这个全称命题等价。若 A⊆ℕ 有 0 或任意自然数元素，平移为 A+1 后，在 n+2 处逐对对应原先 n 处的表示，且最终覆盖、无界性和有界反例均随平移保留。英文与简体中文的定义、覆盖与结论在数学上对应。",
+          "definitions": "A 为正整数集合，r_A(n) 是满足 a+b=n 的 A 中有序对数。两个加数可相同。固定上游 sumRep_def 用 antidiagonal n 过滤两个坐标的成员关系，所得计数与冻结 Lean 的 Set.ncard 一致。",
+          "hypotheses": "对每个正整数集合 A，存在一个自然数 N，使每个 n≥N 均有 a,b∈A 且 a+b=n。原论文的 n>n₀ 通过阈值加一等价，上游的和集补集有限也等价于该条件。",
+          "reviewer": "site-review-uRvuUoYkCqMFv4e4rbQETnY9TU9h08WBKcpeHiR51I8",
+          "scope": "本题取第 28 题正文对应的 1941 年猜想（2）。同页乘积类比、同节猜想（1）、1980 年对数增长提问、题页密度变体以及第 40 和 1145 题各有独立陈述。",
+          "source_statement": "Erdős、Turán 1941 年论文第 III 节印刷页 215 猜想（2）要求，若 f(n) 从某处起恒正，则 f(n) 的上极限为无穷。第 214 页式（4）左边平方的系数给出 f(n)。指定 Erdős 第 28 题正文用卷积重述同一命题。"
+        },
+        "dependencies": "冻结 Lean 只导入 Mathlib，直接使用自然数、有序对和 Set.ncard。该源码与上游声明的语义对照依据固定上游 sumRep_def 及有限纤维。冻结源码阶段属静态对照，目标准入与编译结论待题仓 CI。",
+        "domains": "A : Set ℕ 且每个元素严格为正。N、n、M、L、a、b 均取自然数。对正整数 A，只需考察非负 n，因为负 n 不可能满足最终覆盖阈值。",
+        "evidence": {
+          "audit_sha256": "be4aba68a4c736588ce04585c64d38667e3768bac8447322c79560d362b037a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7c243628f3849481a6064e316e1ca7590b233f3e96a3f7cad13050ff890ff20"
+        },
+        "nonvacuity": "取 A 为全部正整数，N=2，此时 n≥2 可用 1+(n−1)。该例的 r_A(n)=n−1。冻结命题的否定提供一个有最终覆盖且计数有统一上界的集合，因为一个有界尾部加有限个初值仍有统一上界。",
+        "preparer": "site-publication-c207d99589a8e0250b346d0f836d37ccc9dafbf8",
+        "reviewer": "site-review-uRvuUoYkCqMFv4e4rbQETnY9TU9h08WBKcpeHiR51I8",
+        "source_sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b",
+        "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "c207d99589a8e0250b346d0f836d37ccc9dafbf8",
         "sha256": "fc6a36d1cfec1c6c6e8a9818efda56724afbf3b998d935b59991124efd1f731b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55fee71c6f7d57943e73acad2cc7a825e885972d943a0b0046ea19abc70f9192"
     }
   }
